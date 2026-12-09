@@ -284,7 +284,7 @@ s^*(1) = \mathrm{tet}(-\tfrac12) \approx 0.4986 .$$
 
 ## Numerical verification (added in this repo)
 
-`scripts/kneser_check.py` computes $\mathrm{slog}$ with Robbins' linear-system
+`semilog/kneser.py` (`python3 -m semilog.kneser`) computes $\mathrm{slog}$ with Robbins' linear-system
 method (truncated Abel equation $\mathrm{slog}(e^x) = \mathrm{slog}(x)+1$ on a
 power series around $0$), which converges to Kneser's solution. With 80 terms:
 
