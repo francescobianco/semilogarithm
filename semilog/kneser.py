@@ -15,6 +15,11 @@ mp.mp.dps = 40
 
 @lru_cache(maxsize=None)
 def robbins_coeffs(n):
+    with mp.workdps(max(mp.mp.dps, n + 20)):  # the system is ill-conditioned
+        return tuple(+v for v in _robbins_solve(n))
+
+
+def _robbins_solve(n):
     A = mp.matrix(n, n)
     b = mp.matrix(n, 1)
     for j in range(n):
@@ -23,7 +28,7 @@ def robbins_coeffs(n):
         if j >= 1:
             A[j, j - 1] -= 1
     b[0] = 1
-    return tuple(mp.lu_solve(A, b))
+    return mp.lu_solve(A, b)
 
 
 class Kneser:
