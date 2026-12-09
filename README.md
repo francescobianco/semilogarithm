@@ -42,11 +42,13 @@ estesa con $s(x)=e^{s(\log x)}$ per $x>1$ e $s(x)=\log s(e^x)$ per $-\log 2<x<0$
 - Teoria: [docs/theory.md](docs/theory.md)
 - Approssimazioni elementari e convergenza a Kneser: [docs/results.md](docs/results.md)
 - Studio per sezioni dell'escursione logaritmica: [docs/sections.md](docs/sections.md)
+- Derivata del semilogaritmo e neutralità di $\log'$: [docs/derivative.md](docs/derivative.md)
 
 ```
 python3 -m semilog.kneser                              # soluzione canonica (Kneser) via Robbins
 python3 scripts/compare.py --plot docs/compare.png     # confronto delle approssimazioni
 python3 scripts/sections.py --plot docs/sections.png   # firme e studio per sezioni
+python3 scripts/derivative.py --plot docs/derivative.png  # derivata e neutralità
 ```
 
 Requisiti: `mpmath`, `matplotlib` (solo per i grafici).
